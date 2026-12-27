@@ -1,0 +1,24 @@
+name: Public availability
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4,13 * * *'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: vars.TWIGGY_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      ORIGIN: ${{ vars.TWIGGY_URL }}
+    steps:
+      - name: Check public page, catalogue and bearer challenge through February 2 IST
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$(TZ=Asia/Kolkata date +%Y%m%d)" > "20270202" ]]; then exit 0; fi
+          [[ "$ORIGIN" =~ ^https://[a-zA-Z0-9.-]+$ ]]
+          curl -fsS --retry 2 --max-time 110 "$ORIGIN/healthz" | jq -e '.restaurants==120 and .dishes==3000'
+          curl -fsS --max-time 30 "$ORIGIN/" | grep -qi 'twiggy'
+          test "$(curl -sS -o /dev/null --max-time 30 -w '%{http_code}' -X POST "$ORIGIN/mcp")" = 401
