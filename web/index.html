@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Genie — Twiggy</title>
+    <link rel="stylesheet" href="/assets/style.css" />
+  </head>
+  <body>
+    <header>
+      <a href="/" class="brand"
+        ><span class="mark">t</span> twiggy<span class="brand-divider"></span
+        ><span class="subbrand">Genie</span></a
+      >
+      <div class="head-tools">
+        <button class="location" id="profileBtn">
+          ⌖ <span id="city">Delivery profile</span></button
+        ><button id="accountBtn" class="secondary">Sign in</button>
+      </div>
+    </header>
+    <main>
+      <aside class="rail">
+        <div class="rail-head">
+          <span class="small-label">SHORTCUTS</span
+          ><button id="newChat" class="secondary">＋ New chat</button>
+        </div>
+        <button class="shortcut" data-prompt="My usual">Order my usual</button
+        ><button class="shortcut" data-prompt="Track my order">
+          Track my order</button
+        ><button class="shortcut" data-prompt="Show cart">
+          Review my cart
+        </button>
+        <div class="rail-bottom">
+          <div class="secure-icon">✓</div>
+          <div>
+            <strong>Safety-first ordering</strong>
+            <p>Diet and allergen rules are checked on every cart change.</p>
+          </div>
+        </div>
+      </aside>
+      <section class="chat">
+        <div class="chat-top">
+          <div><span class="online"></span> Chat with Genie</div>
+          <span class="small-label">SIMULATED ORDERS</span>
+        </div>
+        <div class="messages" id="messages">
+          <div class="welcome" id="welcome">
+            <div class="feature">
+              <p class="eyebrow">TWIGGY GENIE</p>
+              <h1>What are you<br />craving?</h1>
+              <button data-prompt="Find me paneer under 350">
+                Find paneer under ₹350 ↗
+              </button>
+            </div>
+            <p class="intro">
+              Pick a starting point or tell me your budget, tastes and delivery
+              time.
+            </p>
+            <div class="suggestions">
+              <button
+                data-prompt="Something spicy under 300 that arrives in 30 minutes"
+              >
+                🌶️
+                <span
+                  ><strong>Spicy & quick</strong
+                  ><small>Under ₹300 · 30 min</small></span
+                ><b>↗</b></button
+              ><button data-prompt="Find me a light Jain lunch">
+                🥗
+                <span
+                  ><strong>Light Jain lunch</strong
+                  ><small>Mild spice</small></span
+                ><b>↗</b></button
+              ><button data-prompt="Masala dosa for two">
+                🍲
+                <span
+                  ><strong>Dosa for two</strong><small>Masala dosa</small></span
+                ><b>↗</b></button
+              ><button data-prompt="A dessert under 150">
+                🍨
+                <span
+                  ><strong>Something sweet</strong
+                  ><small>Under ₹150</small></span
+                ><b>↗</b>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="composer-wrap">
+          <div class="composer">
+            <textarea
+              id="input"
+              placeholder="Ask Genie anything about food…"
+              rows="2"
+            ></textarea>
+            <div class="composer-actions">
+              <button id="voice" class="icon-button" title="Voice input">
+                🎙</button
+              ><button id="send" class="send" title="Send">↑</button>
+            </div>
+          </div>
+          <p class="fine">
+            Genie always asks for confirmation before placing your order.
+          </p>
+        </div>
+      </section>
+      <aside class="cart">
+        <div class="cart-head">
+          <div>
+            <p class="small-label">YOUR ORDER</p>
+            <h2>Live cart <span id="count">0</span></h2>
+          </div>
+          <span class="bag">▤</span>
+        </div>
+        <div class="cart-actions">
+          <button class="secondary" data-prompt="Compare meals under my budget">
+            Compare meals</button
+          ><button class="secondary" id="invite">Group order</button>
+        </div>
+        <div id="cartBody" class="cart-body">
+          <div class="empty">
+            <div class="empty-icon">🛍</div>
+            <h3>Your cart is empty</h3>
+            <p>
+              Ask Genie to find something delicious, and your items will appear
+              here.
+            </p>
+          </div>
+        </div>
+        <div class="cart-foot">
+          <div class="total">
+            <span>Total</span><strong id="total">₹0</strong>
+          </div>
+          <button id="checkout" disabled>Review order →</button>
+          <p class="fine">Payment is simulated in this demo.</p>
+          <div id="track"></div>
+        </div>
+      </aside>
+    </main>
+    <dialog id="account">
+      <form method="dialog" class="modal">
+        <div class="modal-title">
+          <h2 id="modalTitle">Set up your profile</h2>
+          <button value="cancel" class="icon-button">✕</button>
+        </div>
+        <label
+          >Email<input
+            id="email"
+            type="email"
+            placeholder="you@example.com" /></label
+        ><label
+          >Password<input
+            id="password"
+            type="password"
+            placeholder="At least 8 characters" /></label
+        ><label
+          >City<select id="cityInput">
+            <option>Bengaluru</option>
+            <option>Mumbai</option>
+            <option>Delhi</option>
+            <option>Hyderabad</option>
+            <option>Chennai</option>
+            <option>Pune</option>
+          </select></label
+        ><label
+          >Delivery address<input
+            id="address"
+            placeholder="Enter delivery address"
+        /></label>
+        <details class="location-details">
+          <summary>Improve delivery ETA (optional)</summary>
+          <p class="fine">Enter coordinates for the delivery address, or request this device’s location. Without coordinates, ETA uses the selected city centre.</p>
+          <div class="form-grid">
+            <label>Latitude<input id="lat" type="number" step="any" min="-90" max="90" placeholder="12.9716" /></label>
+            <label>Longitude<input id="lng" type="number" step="any" min="-180" max="180" placeholder="77.5946" /></label>
+          </div>
+          <button type="button" class="secondary" id="geo">Use device location</button>
+          <button type="button" class="secondary" id="clearGeo">Clear coordinates</button>
+          <p class="fine" id="geoStatus" role="status"></p>
+        </details>
+        <div class="form-grid">
+          <label
+            >Diet<select id="diet">
+              <option value="veg">Vegetarian</option>
+              <option value="jain">Jain</option>
+              <option value="eggetarian">Eggetarian</option>
+              <option value="nonveg">Non-vegetarian</option>
+            </select></label
+          ><label
+            >Default budget (₹)<input
+              id="budget"
+              type="number"
+              value="500"
+              min="1"
+              max="100000"
+          /></label>
+        </div>
+        <label
+          >Allergens (comma-separated)<input
+            id="allergens"
+            placeholder="peanut, dairy, gluten"
+        /></label>
+        <p id="accountError" class="error"></p>
+        <p class="fine" id="profileWarning" hidden>
+          Saving your delivery profile clears your cart and pending approvals.
+        </p>
+        <button type="button" id="signup" class="primary">Create account</button
+        ><button type="button" id="login" class="secondary">
+          Sign in instead</button
+        ><button type="button" id="demo" class="secondary">
+          Try demo profile</button
+        ><button type="button" id="logout" class="secondary" hidden>
+          Sign out
+        </button>
+      </form>
+    </dialog>
+    <script src="/assets/app.js" defer></script>
+    <dialog id="group">
+      <div class="modal">
+        <div class="modal-title">
+          <h2>Group order</h2>
+          <button class="icon-button" id="dismissGroup">Close</button>
+        </div>
+        <div id="groupContent"></div>
+      </div>
+    </dialog>
+  </body>
+</html>
