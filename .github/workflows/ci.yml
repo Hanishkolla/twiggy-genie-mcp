@@ -1,0 +1,28 @@
+name: Twiggy CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/evaluate.py --min-success-rate 0.90 --max-violations 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-results
+          path: eval_results.json
+      - name: Check the running MCP service
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m uvicorn twiggy.main:app --port 8000 > /tmp/twiggy.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl -fsS --retry 8 --retry-connrefused http://127.0.0.1:8000/healthz
+          python scripts/smoke_mcp.py
+          python scripts/check_contract.py
+          python scripts/order_trials.py --output /tmp/order-trials.json
