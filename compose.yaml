@@ -1,0 +1,11 @@
+services:
+  twiggy:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      TWIGGY_ENABLE_EVAL: "true"
+    volumes:
+      - twiggy_data:/data
+volumes:
+  twiggy_data:

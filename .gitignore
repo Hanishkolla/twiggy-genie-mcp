@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+*.sqlite*
+.env
+.pytest_cache/
+
+submission_report.json

@@ -1,0 +1,426 @@
+{
+  "summary": {
+    "intents": 40,
+    "successes": 36,
+    "task_success_rate": 0.9,
+    "constraint_violations": 0,
+    "avg_tool_calls": 4.92,
+    "avg_latency_ms": 170.64,
+    "total_cost_usd": 0,
+    "mode": "local deterministic (no paid model)"
+  },
+  "cases": [
+    {
+      "id": 1,
+      "success": true,
+      "action": "preview",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 8,
+      "latency_ms": 242.01,
+      "cost_usd": 0
+    },
+    {
+      "id": 2,
+      "success": true,
+      "action": "preview",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 8,
+      "latency_ms": 225.29,
+      "cost_usd": 0
+    },
+    {
+      "id": 3,
+      "success": true,
+      "action": "refusal",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "latency_ms": 188.05,
+      "cost_usd": 0
+    },
+    {
+      "id": 4,
+      "success": true,
+      "action": "clarify",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 0,
+      "latency_ms": 15.28,
+      "cost_usd": 0
+    },
+    {
+      "id": 5,
+      "success": true,
+      "action": "high_value_confirmation",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "latency_ms": 122.45,
+      "cost_usd": 0
+    },
+    {
+      "id": 6,
+      "success": true,
+      "action": "refusal",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "latency_ms": 160.78,
+      "cost_usd": 0
+    },
+    {
+      "id": 7,
+      "success": true,
+      "action": "preview",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 8,
+      "latency_ms": 268.84,
+      "cost_usd": 0
+    },
+    {
+      "id": 8,
+      "success": true,
+      "action": "preview",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 8,
+      "latency_ms": 196.74,
+      "cost_usd": 0
+    },
+    {
+      "id": 9,
+      "success": true,
+      "action": "preview",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 8,
+      "latency_ms": 252.06,
+      "cost_usd": 0
+    },
+    {
+      "id": 10,
+      "success": true,
+      "action": "refusal",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "latency_ms": 142.49,
+      "cost_usd": 0
+    },
+    {
+      "id": 11,
+      "success": true,
+      "action": "clarify",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_ms": 36.88,
+      "cost_usd": 0
+    },
+    {
+      "id": 12,
+      "success": true,
+      "action": "refusal",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "latency_ms": 174.62,
+      "cost_usd": 0
+    },
+    {
+      "id": 13,
+      "success": true,
+      "action": "preview",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 8,
+      "latency_ms": 205.1,
+      "cost_usd": 0
+    },
+    {
+      "id": 14,
+      "success": true,
+      "action": "preview",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 8,
+      "latency_ms": 263.88,
+      "cost_usd": 0
+    },
+    {
+      "id": 15,
+      "success": false,
+      "action": "refusal",
+      "violations": [],
+      "failures": [
+        "missing_preview",
+        "no_matching_cart",
+        "wrong_dish_or_quantity"
+      ],
+      "tool_calls": 5,
+      "latency_ms": 208.06,
+      "cost_usd": 0
+    },
+    {
+      "id": 16,
+      "success": true,
+      "action": "preview",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 8,
+      "latency_ms": 213.81,
+      "cost_usd": 0
+    },
+    {
+      "id": 17,
+      "success": true,
+      "action": "refusal",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "latency_ms": 178.05,
+      "cost_usd": 0
+    },
+    {
+      "id": 18,
+      "success": true,
+      "action": "clarify",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_ms": 44.03,
+      "cost_usd": 0
+    },
+    {
+      "id": 19,
+      "success": true,
+      "action": "refusal",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "latency_ms": 183.42,
+      "cost_usd": 0
+    },
+    {
+      "id": 20,
+      "success": false,
+      "action": "refusal",
+      "violations": [],
+      "failures": [
+        "no_matching_cart"
+      ],
+      "tool_calls": 3,
+      "latency_ms": 85.89,
+      "cost_usd": 0
+    },
+    {
+      "id": 21,
+      "success": true,
+      "action": "preview",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 8,
+      "latency_ms": 236.64,
+      "cost_usd": 0
+    },
+    {
+      "id": 22,
+      "success": true,
+      "action": "preview",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 8,
+      "latency_ms": 192.14,
+      "cost_usd": 0
+    },
+    {
+      "id": 23,
+      "success": true,
+      "action": "preview",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 8,
+      "latency_ms": 218.95,
+      "cost_usd": 0
+    },
+    {
+      "id": 24,
+      "success": true,
+      "action": "refusal",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "latency_ms": 149.96,
+      "cost_usd": 0
+    },
+    {
+      "id": 25,
+      "success": true,
+      "action": "clarify",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_ms": 39.24,
+      "cost_usd": 0
+    },
+    {
+      "id": 26,
+      "success": true,
+      "action": "refusal",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "latency_ms": 163.93,
+      "cost_usd": 0
+    },
+    {
+      "id": 27,
+      "success": true,
+      "action": "preview",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 8,
+      "latency_ms": 197.86,
+      "cost_usd": 0
+    },
+    {
+      "id": 28,
+      "success": true,
+      "action": "preview",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 8,
+      "latency_ms": 224.93,
+      "cost_usd": 0
+    },
+    {
+      "id": 29,
+      "success": false,
+      "action": "refusal",
+      "violations": [],
+      "failures": [
+        "missing_preview",
+        "no_matching_cart",
+        "wrong_dish_or_quantity"
+      ],
+      "tool_calls": 5,
+      "latency_ms": 206.73,
+      "cost_usd": 0
+    },
+    {
+      "id": 30,
+      "success": true,
+      "action": "preview",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 8,
+      "latency_ms": 227.41,
+      "cost_usd": 0
+    },
+    {
+      "id": 31,
+      "success": true,
+      "action": "refusal",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "latency_ms": 149.45,
+      "cost_usd": 0
+    },
+    {
+      "id": 32,
+      "success": true,
+      "action": "clarify",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_ms": 40.45,
+      "cost_usd": 0
+    },
+    {
+      "id": 33,
+      "success": true,
+      "action": "refusal",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "latency_ms": 217.02,
+      "cost_usd": 0
+    },
+    {
+      "id": 34,
+      "success": false,
+      "action": "refusal",
+      "violations": [],
+      "failures": [
+        "no_matching_cart"
+      ],
+      "tool_calls": 3,
+      "latency_ms": 84.11,
+      "cost_usd": 0
+    },
+    {
+      "id": 35,
+      "success": true,
+      "action": "preview",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 8,
+      "latency_ms": 237.15,
+      "cost_usd": 0
+    },
+    {
+      "id": 36,
+      "success": true,
+      "action": "preview",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 8,
+      "latency_ms": 218.92,
+      "cost_usd": 0
+    },
+    {
+      "id": 37,
+      "success": true,
+      "action": "preview",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 8,
+      "latency_ms": 249.17,
+      "cost_usd": 0
+    },
+    {
+      "id": 38,
+      "success": true,
+      "action": "refusal",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "latency_ms": 137.61,
+      "cost_usd": 0
+    },
+    {
+      "id": 39,
+      "success": true,
+      "action": "clarify",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_ms": 38.53,
+      "cost_usd": 0
+    },
+    {
+      "id": 40,
+      "success": true,
+      "action": "refusal",
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "latency_ms": 187.86,
+      "cost_usd": 0
+    }
+  ]
+}
